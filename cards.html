@@ -1,101 +1,140 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHIN 203 生词卡片</title>
+<title>CHIN 203 Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
+ :root{
+   --bg:#f5f6fb; --surface:#ffffff; --line:#e9ebf4; --line2:#eef0f7;
+   --ink:#141726; --ink2:#4b5468; --muted:#98a0b3;
+   --brand:#5b57ee; --grad:linear-gradient(135deg,#6366f1 0%,#8b5cf6 52%,#a855f7 100%);
+   --sh-sm:0 1px 2px rgba(20,23,38,.05);
+   --sh:0 2px 6px rgba(20,23,38,.05), 0 14px 34px rgba(91,87,238,.08);
+   --sh-lg:0 10px 30px rgba(20,23,38,.09), 0 30px 70px rgba(91,87,238,.16);
+ }
  *{box-sizing:border-box}
- body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Heiti SC",
-      -apple-system,BlinkMacSystemFont,sans-serif;background:#f4f6fa;color:#1f2430}
+ body{margin:0;font-family:"Inter","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
  a{color:inherit;text-decoration:none}
- header{background:#1f4e78;color:#fff;padding:16px 20px}
- header h1{margin:0;font-size:19px;font-weight:700}
- header p{margin:5px 0 0;font-size:12.5px;opacity:.85}
- header a.home{color:#cfe0ef;font-size:12.5px}
+ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+   background:radial-gradient(700px 380px at 50% -10%, rgba(124,92,246,.12), transparent 60%)}
 
- .bar{background:#fff;border-bottom:1px solid #dde3ec;padding:10px 18px;
-      display:flex;flex-wrap:wrap;gap:14px;align-items:center}
- .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
- .lab{font-size:12px;color:#5b6577;margin-right:2px}
- button.chip{border:1px solid #c9d3e0;background:#fff;color:#28303d;border-radius:999px;
-   padding:5px 12px;font-size:13px;cursor:pointer;font-family:inherit}
- button.chip:hover{background:#eef3fa}
- button.chip.on{background:#1f4e78;border-color:#1f4e78;color:#fff}
- main{max-width:860px;margin:0 auto;padding:22px 18px 60px}
- .stage{perspective:1400px}
- .card{position:relative;width:100%;min-height:340px;cursor:pointer;
-   transition:transform .5s;transform-style:preserve-3d}
+ nav{position:sticky;top:0;z-index:30;backdrop-filter:saturate(180%) blur(12px);
+   background:rgba(245,246,251,.72);border-bottom:1px solid var(--line)}
+ .nav-in{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+ .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+ .logo{width:29px;height:29px;border-radius:9px;background:var(--grad);display:grid;place-items:center;
+   color:#fff;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(124,92,246,.35)}
+ .backlink{font-size:13px;font-weight:600;color:var(--brand)}
+ .backlink:hover{opacity:.75}
+
+ .bar{position:sticky;top:54px;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);
+   border-bottom:1px solid var(--line);padding:12px 20px}
+ .bar-in{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center}
+ .grp{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+ .lab{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:3px}
+ button.chip{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;
+   padding:7px 14px;font-size:13px;font-weight:550;cursor:pointer;font-family:inherit;transition:all .16s ease}
+ button.chip:hover{background:#f4f5fc;border-color:#dcdcf7;color:var(--ink)}
+ button.chip.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 5px 14px rgba(124,92,246,.3)}
+ #lessons{display:flex;flex-wrap:wrap;gap:7px}
+
+ main{max-width:720px;margin:0 auto;padding:30px 20px 70px}
+ .warn{max-width:720px;margin:14px auto -6px;padding:11px 16px;background:#fff7ed;
+   border:1px solid #fed7aa;border-radius:12px;font-size:13px;color:#9a3412;display:none}
+
+ .stage{perspective:1600px}
+ .card{position:relative;width:100%;min-height:380px;cursor:pointer;
+   transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
  .card.flip{transform:rotateY(180deg)}
- .face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;
-   border:1px solid #dde3ec;border-radius:16px;box-shadow:0 6px 20px rgba(31,78,120,.09);
+ .face{position:absolute;inset:0;backface-visibility:hidden;background:var(--surface);
+   border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh-lg);
    display:flex;flex-direction:column;align-items:center;justify-content:center;
-   padding:34px 34px;text-align:center}
- .back{transform:rotateY(180deg)}
- .tag{position:absolute;top:14px;left:18px;font-size:12px;color:#7d8798}
- .hint{position:absolute;bottom:12px;font-size:11.5px;color:#9aa4b4}
- .spk{position:absolute;top:10px;right:12px;border:1px solid #d7dfe9;background:#fff;
-   border-radius:9px;padding:7px 9px;cursor:pointer;line-height:0}
- .spk:hover{background:#eef3fa}
- .spk svg{width:19px;height:19px;fill:#1f4e78}
- .word{font-size:64px;font-weight:700;letter-spacing:4px;line-height:1.25}
- .cloze{font-size:29px;line-height:1.85;font-weight:500}
- .en-front{font-size:30px;font-weight:600;line-height:1.5}
- .py{font-size:22px;color:#1f4e78;margin-top:2px;font-style:italic}
- .en{font-size:17px;color:#3d4756;margin-top:10px}
- .ex{font-size:19px;line-height:1.8;margin-top:18px;color:#28303d;
-     background:#f4f7fc;border-radius:10px;padding:12px 16px;display:flex;
-     align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
- .ex b{color:#c2410c}
- .exspk{border:1px solid #d7dfe9;background:#fff;border-radius:8px;padding:5px 7px;
-   cursor:pointer;line-height:0}
- .exspk svg{width:15px;height:15px;fill:#1f4e78}
- .note{font-size:13px;color:#7d8798;margin-top:10px}
- .nav{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
- button.act{border:1px solid #1f4e78;background:#1f4e78;color:#fff;border-radius:9px;
-   padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit}
- button.act.ghost{background:#fff;color:#1f4e78}
- .count{font-size:13.5px;color:#5b6577;min-width:96px;text-align:center}
- .quiz .qs{background:#fff;border:1px solid #dde3ec;border-radius:16px;padding:28px;
-   box-shadow:0 6px 20px rgba(31,78,120,.09)}
- .qtext{font-size:27px;line-height:1.85;text-align:center;margin-bottom:22px}
+   padding:44px 40px;text-align:center;overflow:hidden}
+ .face::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--grad)}
+ .face.back{transform:rotateY(180deg)}
+ .tag{position:absolute;top:18px;left:22px;font-size:11.5px;font-weight:600;letter-spacing:.03em;
+   color:var(--muted);text-transform:uppercase}
+ .hint{position:absolute;bottom:16px;left:0;right:0;font-size:12px;color:var(--muted)}
+ .spk{position:absolute;top:14px;right:16px;border:1px solid var(--line);background:#fff;
+   border-radius:11px;padding:8px 10px;cursor:pointer;line-height:0;transition:all .16s}
+ .spk:hover{background:#f2f2fe;border-color:#dcdcf7}
+ .spk svg{width:19px;height:19px;fill:var(--brand)}
+ .word{font-family:"Noto Sans SC",sans-serif;font-size:70px;font-weight:700;letter-spacing:3px;line-height:1.2;color:var(--ink)}
+ .cloze{font-family:"Noto Sans SC",sans-serif;font-size:30px;line-height:1.9;font-weight:500;color:var(--ink)}
+ .en-front{font-size:31px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+ .py{font-size:23px;color:var(--brand);margin-top:6px;font-weight:600}
+ .py-lg{font-size:38px;margin-top:0;letter-spacing:.01em}
+ .en{font-size:17px;color:var(--ink2);margin-top:10px;max-width:460px}
+ .ex{font-family:"Noto Sans SC",sans-serif;font-size:19px;line-height:1.75;margin-top:22px;color:var(--ink);
+     background:#f6f7fc;border:1px solid var(--line2);border-radius:14px;padding:14px 18px;display:flex;
+     align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px}
+ .ex b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+ .exspk{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 8px;cursor:pointer;line-height:0;flex:none}
+ .exspk:hover{background:#f2f2fe}
+ .exspk svg{width:15px;height:15px;fill:var(--brand)}
+ .note{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--muted);margin-top:14px}
+
+ .nav-row{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+ button.act{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:12px;
+   padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .16s}
+ button.act:hover{background:#f4f5fc;border-color:#dcdcf7;color:var(--ink)}
+ button.act.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(124,92,246,.3)}
+ button.act.primary:hover{opacity:.94;transform:translateY(-1px)}
+ .count{font-size:14px;font-weight:600;color:var(--ink2);min-width:92px;text-align:center}
+
+ .quiz .qs{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px 30px;box-shadow:var(--sh-lg);position:relative;overflow:hidden}
+ .quiz .qs::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--grad)}
+ .qtext{font-family:"Noto Sans SC",sans-serif;font-size:28px;line-height:1.85;text-align:center;margin-bottom:26px;font-weight:500}
  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
- button.opt{border:1px solid #c9d3e0;background:#fff;border-radius:11px;padding:16px;
-   font-size:24px;cursor:pointer;font-family:inherit;color:#1f2430}
- button.opt:hover{background:#eef3fa}
- button.opt.ok{background:#dcf5e3;border-color:#3d9e5f;color:#1d6b39}
- button.opt.no{background:#fde4e4;border-color:#cc4d4d;color:#9b2c2c}
- .score{text-align:center;font-size:14px;color:#5b6577;margin-top:16px}
- .fb{text-align:center;font-size:15px;margin-top:14px;min-height:24px}
- .empty{text-align:center;color:#7d8798;padding:60px 0}
- .warn{max-width:860px;margin:10px auto 0;padding:10px 16px;background:#fff6e5;
-   border:1px solid #f0d9a8;border-radius:10px;font-size:13px;color:#7a5b12;display:none}
- @media(max-width:620px){.word{font-size:48px}.cloze{font-size:23px}.opts{grid-template-columns:1fr}}
+ button.opt{font-family:"Noto Sans SC",sans-serif;border:1px solid var(--line);background:#fff;border-radius:14px;padding:18px;
+   font-size:24px;font-weight:600;cursor:pointer;color:var(--ink);transition:all .14s}
+ button.opt:hover{background:#f4f5fc;border-color:#c9c9f5;transform:translateY(-1px)}
+ button.opt.ok{background:#ecfdf3;border-color:#6ee7a8;color:#087443}
+ button.opt.no{background:#fef2f2;border-color:#fca5a5;color:#b42318}
+ .score{text-align:center;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:18px}
+ .fb{text-align:center;font-size:15px;margin-top:16px;min-height:24px;color:var(--ink2)}
+ .fb b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+ .empty{text-align:center;color:var(--muted);padding:70px 0;font-size:15px}
+
+ @media(max-width:620px){
+   .word{font-size:52px}.cloze{font-size:24px}.qtext{font-size:23px}
+   .opts{grid-template-columns:1fr}
+   .face{padding:38px 24px;border-radius:20px}
+ }
 </style>
 </head>
 <body>
-<header>
-  <h1>CHIN 203 生词卡片</h1>
-  <p><a class="home" href="index.html">← 回首页</a> · 点卡片翻面 · 空白键翻卡 · ← → 换卡</p>
-</header>
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="logo">中</span>CHIN 203 Flashcards</div>
+    <a class="backlink" href="index.html">Back to home</a>
+  </div>
+</nav>
 
 <div class="bar">
-  <div class="grp"><span class="lab">课文 / 小考范围</span><span id="lessons"></span></div>
-  <div class="grp"><span class="lab">出题方向</span>
-    <button class="chip on" data-dir="cz">例句挖空 → 词</button>
-    <button class="chip" data-dir="w">汉字 → 拼音英译</button>
-    <button class="chip" data-dir="en">英译 → 汉字</button>
-  </div>
-  <div class="grp"><span class="lab">模式</span>
-    <button class="chip on" data-mode="flip">翻卡</button>
-    <button class="chip" data-mode="quiz">挑战</button>
-  </div>
-  <div class="grp">
-    <button class="chip" id="shuffle">随机顺序</button>
-    <button class="chip" id="onlyhard">只看标记的</button>
+  <div class="bar-in">
+    <div class="grp"><span class="lab">Set</span><span id="lessons"></span></div>
+    <div class="grp"><span class="lab">Card side</span>
+      <button class="chip on" data-dir="cz">Sentence &#8594; word</button>
+      <button class="chip" data-dir="w">Character &#8594; reading</button>
+      <button class="chip" data-dir="en">Pinyin + English &#8594; character</button>
+    </div>
+    <div class="grp"><span class="lab">Mode</span>
+      <button class="chip on" data-mode="flip">Flip</button>
+      <button class="chip" data-mode="quiz">Challenge</button>
+    </div>
+    <div class="grp">
+      <button class="chip" id="shuffle">Shuffle</button>
+      <button class="chip" id="onlyhard">Marked only</button>
+    </div>
   </div>
 </div>
-<div class="warn" id="warn">你的设备好像没有安装中文语音，发音功能可能没有声音。</div>
+<div class="warn" id="warn">Your device may not have a Chinese voice installed, so the audio might be silent.</div>
 
 <main>
   <div id="flipView">
@@ -103,22 +142,22 @@
       <div class="card" id="card">
         <div class="face front">
           <div class="tag" id="tagF"></div>
-          <button class="spk" id="spkF" title="听发音"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2a7 7 0 0 1 0 14v2a9 9 0 0 0 0-18z"/></svg></button>
+          <button class="spk" id="spkF" title="Listen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2a7 7 0 0 1 0 14v2a9 9 0 0 0 0-18z"/></svg></button>
           <div id="frontBody"></div>
-          <div class="hint">点一下或按空白键看答案</div>
+          <div class="hint">Tap or press space to reveal</div>
         </div>
         <div class="face back">
           <div class="tag" id="tagB"></div>
-          <button class="spk" id="spkB" title="听发音"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2a7 7 0 0 1 0 14v2a9 9 0 0 0 0-18z"/></svg></button>
+          <button class="spk" id="spkB" title="Listen"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2a7 7 0 0 1 0 14v2a9 9 0 0 0 0-18z"/></svg></button>
           <div id="backBody"></div>
         </div>
       </div>
     </div>
-    <div class="nav">
-      <button class="act ghost" id="prev">← 上一张</button>
+    <div class="nav-row">
+      <button class="act" id="prev">Previous</button>
       <span class="count" id="count"></span>
-      <button class="act ghost" id="next">下一张 →</button>
-      <button class="act" id="mark">标记「还不会」</button>
+      <button class="act" id="next">Next</button>
+      <button class="act primary" id="mark">Mark as unsure</button>
     </div>
   </div>
 
@@ -129,14 +168,17 @@
       <div class="fb" id="fb"></div>
       <div class="score" id="score"></div>
     </div>
-    <div class="nav"><button class="act ghost" id="qnext">下一题 →</button>
-      <button class="act ghost" id="qreset">重新计分</button></div>
+    <div class="nav-row">
+      <button class="act primary" id="qnext">Next question</button>
+      <button class="act" id="qreset">Reset score</button>
+    </div>
   </div>
-  <div id="emptyMsg" class="empty" style="display:none">这个范围里没有卡片。</div>
+  <div id="emptyMsg" class="empty" style="display:none">No cards in this set.</div>
 </main>
 
 <script>
 const DATA = [{"l": "L16", "d": "D1", "w": "同", "py": "tóng", "pos": "adj", "en": "same", "cz": "我跟我的室友在＿＿＿一个学校学习。", "note": ""}, {"l": "L16", "d": "D1", "w": "印象", "py": "yìnxiàng", "pos": "n", "en": "impression", "cz": "老师对他的＿＿＿很好，因为他上课很认真。", "note": ""}, {"l": "L16", "d": "D1", "w": "成", "py": "chéng", "pos": "v", "en": "to become", "cz": "我们一起上了三年的课，后来＿＿＿了好朋友。", "note": ""}, {"l": "L16", "d": "D1", "w": "演", "py": "yǎn", "pos": "v", "en": "to show (a film), to perform", "cz": "这个周末学校要＿＿＿一个中国电影。", "note": ""}, {"l": "L16", "d": "D1", "w": "费", "py": "fèi", "pos": "v", "en": "to spend, to take (effort)", "cz": "为了买到票，我＿＿＿了很大的力气。", "note": ""}, {"l": "L16", "d": "D1", "w": "力气", "py": "lìqi", "pos": "n", "en": "strength, effort", "cz": "搬了一天的东西，我一点儿＿＿＿都没有了。", "note": ""}, {"l": "L16", "d": "D1", "w": "就", "py": "jiù", "pos": "adv", "en": "just, only (indicating a small number)", "cz": "我们班人很少，＿＿＿七个学生。", "note": ""}, {"l": "L16", "d": "D1", "w": "俩", "py": "liǎ", "pos": "nu+m", "en": "(coll.) two", "cz": "别人都不去，就我们＿＿＿去看电影。", "note": ""}, {"l": "L16", "d": "D1", "w": "后天", "py": "hòutiān", "pos": "t", "en": "the day after tomorrow", "cz": "今天星期一，＿＿＿是星期三。", "note": ""}, {"l": "L16", "d": "D1", "w": "一言为定", "py": "yì yán wéi dìng", "pos": "", "en": "that settles it, it's decided", "cz": "好，明天晚上八点见，＿＿＿！", "note": ""}, {"l": "L16", "d": "D2", "w": "记得", "py": "jìde", "pos": "v", "en": "to remember", "cz": "我不＿＿＿他的电话号码了，你有吗？", "note": "含 记 jì to record"}, {"l": "L16", "d": "D2", "w": "想", "py": "xiǎng", "pos": "v", "en": "to think", "cz": "我＿＿＿这个周末跟朋友出去玩儿。", "note": ""}, {"l": "L16", "d": "D2", "w": "想起来", "py": "xiǎng qi lai", "pos": "vc", "en": "to remember, to recall", "cz": "啊，我＿＿＿了！他叫王朋。", "note": ""}, {"l": "L16", "d": "D2", "w": "号码", "py": "hàomǎ", "pos": "n", "en": "number", "cz": "请给我你的手机＿＿＿，我晚上打给你。", "note": ""}, {"l": "L16", "d": "D2", "w": "搬", "py": "bān", "pos": "v", "en": "to move", "cz": "下个月我要＿＿＿到校外去住。", "note": ""}, {"l": "L16", "d": "D2", "w": "打扫", "py": "dǎsǎo", "pos": "v", "en": "to clean up (a room, apartment or house)", "cz": "周末我得＿＿＿房间，太乱了。", "note": "含 扫 sǎo to sweep"}, {"l": "L16", "d": "D2", "w": "整理", "py": "zhěnglǐ", "pos": "v", "en": "to put in order", "cz": "我把书桌＿＿＿好了，现在很干净。", "note": ""}, {"l": "L16", "d": "D2", "w": "房间", "py": "fángjiān", "pos": "n", "en": "room", "cz": "我的＿＿＿不大，可是很舒服。", "note": ""}, {"l": "L16", "d": "D2", "w": "旅行", "py": "lǚxíng", "pos": "v", "en": "to travel", "cz": "暑假我打算去中国＿＿＿。", "note": ""}, {"l": "L16", "d": "D2", "w": "电", "py": "diàn", "pos": "n", "en": "electricity", "cz": "房租一个月八百块，水、＿＿＿都包括。", "note": ""}, {"l": "L17", "d": "D1", "w": "吵", "py": "chǎo", "pos": "v/adj", "en": "to quarrel; noisy", "cz": "我的室友晚上常常听音乐，太＿＿＿了，我睡不着。", "note": ""}, {"l": "L17", "d": "D1", "w": "连", "py": "lián", "pos": "prep", "en": "even", "cz": "他昨天太忙了，＿＿＿饭都没吃。", "note": ""}, {"l": "L17", "d": "D1", "w": "做饭", "py": "zuò fàn", "pos": "vo", "en": "to cook, to prepare a meal", "cz": "我不常去饭馆，喜欢自己在家＿＿＿。", "note": ""}, {"l": "L17", "d": "D1", "w": "报纸", "py": "bàozhǐ", "pos": "n", "en": "newspaper", "cz": "我在＿＿＿上看到了一个租房子的广告。", "note": ""}, {"l": "L17", "d": "D1", "w": "广告", "py": "guǎnggào", "pos": "n", "en": "advertisement", "cz": "我看到一个出租公寓的＿＿＿，就打了电话。", "note": ""}, {"l": "L17", "d": "D1", "w": "附近", "py": "fùjìn", "pos": "n", "en": "vicinity, neighborhood, nearby area", "cz": "我住在学校＿＿＿，走路十分钟就到。", "note": ""}, {"l": "L17", "d": "D1", "w": "套", "py": "tào", "pos": "m", "en": "(measure word for things that come in sets)", "cz": "我想租一＿＿＿一房一厅的公寓。", "note": ""}, {"l": "L17", "d": "D1", "w": "公寓", "py": "gōngyù", "pos": "n", "en": "apartment", "cz": "这套＿＿＿有两个卧室，房租不太贵。", "note": ""}, {"l": "L17", "d": "D1", "w": "出租", "py": "chūzū", "pos": "v", "en": "to rent out", "cz": "你好，请问这个房间还＿＿＿吗？", "note": ""}, {"l": "L17", "d": "D1", "w": "走路", "py": "zǒu lù", "pos": "vo", "en": "to walk", "cz": "从我家到学校＿＿＿要二十分钟。", "note": ""}, {"l": "L17", "d": "D1", "w": "分钟", "py": "fēnzhōng", "pos": "n", "en": "minute", "cz": "从我家到学校走路要二十＿＿＿。", "note": ""}, {"l": "L17", "d": "D1", "w": "卧室", "py": "wòshì", "pos": "n", "en": "bedroom", "cz": "这套公寓有两个＿＿＿，我住大的那个。", "note": ""}, {"l": "L17", "d": "D1", "w": "厨房", "py": "chúfáng", "pos": "n", "en": "kitchen", "cz": "我喜欢做饭，所以＿＿＿对我很重要。", "note": ""}, {"l": "L17", "d": "D1", "w": "卫生间", "py": "wèishēngjiān", "pos": "n", "en": "bathroom", "cz": "这套公寓只有一个＿＿＿，我们两个人一起用。", "note": ""}, {"l": "L17", "d": "D1", "w": "客厅", "py": "kètīng", "pos": "n", "en": "living room", "cz": "我们常常在＿＿＿看电视、聊天儿。", "note": ""}, {"l": "L17", "d": "D1", "w": "家具", "py": "jiājù", "pos": "n", "en": "furniture", "cz": "这套公寓什么＿＿＿都有：床、书桌、椅子。", "note": ""}, {"l": "L17", "d": "D1", "w": "可能", "py": "kěnéng", "pos": "mv/adj", "en": "may; possible", "cz": "他今天没来上课，＿＿＿是生病了。", "note": ""}, {"l": "L17", "d": "D2", "w": "一房一厅", "py": "yì fáng yì tīng", "pos": "", "en": "one bedroom and one living room", "cz": "我一个人住，租一套＿＿＿就够了。", "note": ""}, {"l": "L17", "d": "D2", "w": "干净", "py": "gānjìng", "pos": "adj", "en": "clean", "cz": "我每个星期都打扫房间，所以房间很＿＿＿。", "note": ""}, {"l": "L17", "d": "D2", "w": "沙发", "py": "shāfā", "pos": "n", "en": "sofa", "cz": "客厅里有一个＿＿＿，可以坐三个人。", "note": ""}, {"l": "L17", "d": "D2", "w": "饭桌", "py": "fànzhuō", "pos": "n", "en": "dining table", "cz": "我们在＿＿＿上吃饭，也在那儿做功课。", "note": ""}, {"l": "L17", "d": "D2", "w": "椅子", "py": "yǐzi", "pos": "n", "en": "chair", "cz": "书桌旁边有一把＿＿＿。", "note": ""}, {"l": "L17", "d": "D2", "w": "书桌", "py": "shūzhuō", "pos": "n", "en": "desk", "cz": "我每天晚上在＿＿＿上写功课。", "note": ""}, {"l": "L17", "d": "D2", "w": "书架", "py": "shūjià", "pos": "n", "en": "bookcase, bookshelf", "cz": "我的中文书都放在＿＿＿上。", "note": ""}, {"l": "L17", "d": "D2", "w": "那里", "py": "nàli", "pos": "pr", "en": "there", "cz": "图书馆很安静，我常常去＿＿＿看书。", "note": ""}, {"l": "L17", "d": "D2", "w": "安静", "py": "ānjìng", "pos": "adj", "en": "quiet", "cz": "我想住在＿＿＿的地方，这样才能好好儿学习。", "note": ""}, {"l": "L17", "d": "D2", "w": "房租", "py": "fángzū", "pos": "n", "en": "rent", "cz": "这套公寓的＿＿＿一个月一千块。", "note": ""}, {"l": "L17", "d": "D2", "w": "元", "py": "yuán", "pos": "m", "en": "(measure word for the basic Chinese monetary unit), yuan", "cz": "这本中文书一百二十＿＿＿。", "note": ""}, {"l": "L17", "d": "D2", "w": "美元", "py": "Měiyuán", "pos": "n", "en": "American dollar (USD)", "cz": "一百＿＿＿可以换多少人民币？", "note": ""}, {"l": "L17", "d": "D2", "w": "人民币", "py": "Rénmínbì", "pos": "n", "en": "renminbi (RMB)", "cz": "在中国买东西要用＿＿＿。", "note": "含 人民 rénmín the people；币 bì currency"}, {"l": "L17", "d": "D2", "w": "差不多", "py": "chàbuduō", "pos": "adv/adj", "en": "almost, nearly; similar", "cz": "这两套公寓的房租＿＿＿，都是八百块。", "note": ""}, {"l": "L17", "d": "D2", "w": "费", "py": "fèi", "pos": "n", "en": "fee, expenses", "cz": "房租八百块，水电＿＿＿另外算。", "note": ""}, {"l": "L17", "d": "D2", "w": "押金", "py": "yājīn", "pos": "n", "en": "security deposit", "cz": "租房子的时候得先付一个月的＿＿＿。", "note": ""}, {"l": "L17", "d": "D2", "w": "当", "py": "dāng", "pos": "v", "en": "to serve as, to be", "cz": "他中文说得很好，暑假想去＿＿＿导游。", "note": ""}, {"l": "L17", "d": "D2", "w": "还", "py": "huán", "pos": "v", "en": "to return (something)", "cz": "这本书我看完了，明天＿＿＿给你。", "note": ""}, {"l": "L17", "d": "D2", "w": "另外", "py": "lìngwài", "pos": "conj", "en": "furthermore, in addition", "cz": "房租八百块，＿＿＿还得付水电费。", "note": ""}, {"l": "L17", "d": "D2", "w": "准", "py": "zhǔn", "pos": "v", "en": "to allow, to be allowed", "cz": "这套公寓不＿＿＿养宠物。", "note": ""}, {"l": "L17", "d": "D2", "w": "养", "py": "yǎng", "pos": "v", "en": "to raise", "cz": "我很想＿＿＿一只小狗，可是房东不准。", "note": ""}, {"l": "L17", "d": "D2", "w": "宠物", "py": "chǒngwù", "pos": "n", "en": "pet", "cz": "我的公寓不能养＿＿＿，真可惜。", "note": ""}, {"l": "L17", "d": "D2", "w": "兴趣", "py": "xìngqù", "pos": "n", "en": "interest", "cz": "我对中国文化很有＿＿＿。", "note": ""}, {"l": "L18", "d": "D1", "w": "当然", "py": "dāngrán", "pos": "adv", "en": "of course", "cz": "你想一起去看球赛？＿＿＿可以！", "note": ""}, {"l": "L18", "d": "D1", "w": "胖", "py": "pàng", "pos": "adj", "en": "fat", "cz": "他吃得那么多，又不运动，当然越来越＿＿＿了。", "note": ""}, {"l": "L18", "d": "D1", "w": "怕", "py": "pà", "pos": "v", "en": "to fear, to be afraid of", "cz": "我不敢去游泳，因为我＿＿＿水。", "note": ""}, {"l": "L18", "d": "D1", "w": "简单", "py": "jiǎndān", "pos": "adj", "en": "simple", "cz": "最＿＿＿的运动就是跑步，什么都不用买。", "note": ""}, {"l": "L18", "d": "D1", "w": "跑步", "py": "pǎo bù", "pos": "vo", "en": "to jog", "cz": "我每天早上都去＿＿＿，跑半个小时。", "note": "含 跑 pǎo to run"}, {"l": "L18", "d": "D1", "w": "难受", "py": "nánshòu", "pos": "adj", "en": "hard to bear, uncomfortable", "cz": "夏天那么热，在外边跑步太＿＿＿了。", "note": ""}, {"l": "L18", "d": "D1", "w": "网球", "py": "wǎngqiú", "pos": "n", "en": "tennis", "cz": "打＿＿＿得买球拍和球鞋，贵极了。", "note": ""}, {"l": "L18", "d": "D1", "w": "拍", "py": "pāi", "pos": "n", "en": "racket", "cz": "打网球以前，你得先买一个网球＿＿＿。", "note": ""}, {"l": "L18", "d": "D1", "w": "篮球", "py": "lánqiú", "pos": "n", "en": "basketball", "cz": "找几个人打＿＿＿吧，买个球很便宜。", "note": ""}, {"l": "L18", "d": "D1", "w": "游泳", "py": "yóu yǒng", "pos": "vo", "en": "to swim", "cz": "你去＿＿＿吧，不用找人，什么时候去都可以。", "note": ""}, {"l": "L18", "d": "D1", "w": "危险", "py": "wēixiǎn", "pos": "adj", "en": "dangerous", "cz": "我怕水，觉得游泳太＿＿＿了。", "note": ""}, {"l": "L18", "d": "D1", "w": "淹死", "py": "yān sǐ", "pos": "vc", "en": "to drown", "cz": "我不会游泳，＿＿＿了怎么办？", "note": ""}, {"l": "L18", "d": "D1", "w": "愿意", "py": "yuànyì", "pos": "mv", "en": "to be willing", "cz": "你不＿＿＿运动，那就胖下去吧。", "note": ""}, {"l": "L18", "d": "D2", "w": "上大学", "py": "shàng dàxué", "pos": "vo", "en": "to attend college/university", "cz": "他＿＿＿以后才开始学中文。", "note": ""}, {"l": "L18", "d": "D2", "w": "为了", "py": "wèile", "pos": "prep", "en": "for the sake of", "cz": "＿＿＿提高中文水平，我每天听录音。", "note": ""}, {"l": "L18", "d": "D2", "w": "提高", "py": "tígāo", "pos": "v", "en": "to improve, to raise", "cz": "为了＿＿＿中文水平，我常常跟同学练习说话。", "note": ""}, {"l": "L18", "d": "D2", "w": "水平", "py": "shuǐpíng", "pos": "n", "en": "level, standard", "cz": "我的中文＿＿＿比去年高多了。", "note": ""}, {"l": "L18", "d": "D2", "w": "足球", "py": "zúqiú", "pos": "n", "en": "soccer, football", "cz": "这个周末有一场＿＿＿比赛，我们一起去看吧。", "note": ""}, {"l": "L18", "d": "D2", "w": "比赛", "py": "bǐsài", "pos": "n/v", "en": "game, match, competition; to compete", "cz": "昨天的篮球＿＿＿我们班赢了。", "note": ""}, {"l": "L18", "d": "D2", "w": "国际", "py": "guójì", "pos": "adj", "en": "international", "cz": "＿＿＿足球只能用脚踢，不能用手。", "note": ""}, {"l": "L18", "d": "D2", "w": "美式", "py": "Měishì", "pos": "adj", "en": "American-style", "cz": "＿＿＿足球可以用手抱着球跑。", "note": ""}, {"l": "L18", "d": "D2", "w": "应该", "py": "yīnggāi", "pos": "mv", "en": "should, ought to", "cz": "你想提高水平，就＿＿＿多练习。", "note": ""}, {"l": "L18", "d": "D2", "w": "脚", "py": "jiǎo", "pos": "n", "en": "foot", "cz": "国际足球只能用＿＿＿踢球。", "note": ""}, {"l": "L18", "d": "D2", "w": "踢", "py": "tī", "pos": "v", "en": "to kick", "cz": "国际足球用脚＿＿＿球，不能用手。", "note": ""}, {"l": "L18", "d": "D2", "w": "手", "py": "shǒu", "pos": "n", "en": "hand", "cz": "美式足球可以用＿＿＿抱着球跑。", "note": ""}, {"l": "L18", "d": "D2", "w": "抱", "py": "bào", "pos": "v", "en": "to hold or carry in the arms", "cz": "美式足球可以＿＿＿着球跑。", "note": ""}, {"l": "L18", "d": "D2", "w": "压", "py": "yā", "pos": "v", "en": "to press, to hold down", "cz": "那么多人＿＿＿在他身上，太危险了。", "note": ""}, {"l": "L18", "d": "D2", "w": "被", "py": "bèi", "pos": "prep", "en": "by", "cz": "他＿＿＿同学压在下边，难受极了。", "note": ""}, {"l": "L18", "d": "D2", "w": "担心", "py": "dān xīn", "pos": "vo", "en": "to worry", "cz": "妈妈很＿＿＿我的身体，常常问我运动了没有。", "note": ""}, {"l": "L18", "d": "D2", "w": "棒", "py": "bàng", "pos": "adj", "en": "fantastic, super [colloq.]", "cz": "你篮球打得真＿＿＿！", "note": ""}, {"l": "L18", "d": "D2", "w": "运动服", "py": "yùndòngfú", "pos": "n", "en": "sportswear, athletic clothing", "cz": "去运动以前，我得先换＿＿＿。", "note": ""}, {"l": "L18", "d": "D2", "w": "半天", "py": "bàntiān", "pos": "", "en": "half a day, a long time", "cz": "我等了他＿＿＿，他还没来。", "note": ""}, {"l": "L19", "d": "D1", "w": "马上", "py": "mǎshàng", "pos": "adv", "en": "immediately, right away", "cz": "快考试了，我得＿＿＿开始复习。", "note": ""}, {"l": "L19", "d": "D1", "w": "放假", "py": "fàng jià", "pos": "vo", "en": "go on vacation, have time off", "cz": "下个月学校＿＿＿，我打算回家。", "note": "含 放 fàng to let go；假 jià vacation"}, {"l": "L19", "d": "D1", "w": "公司", "py": "gōngsī", "pos": "n", "en": "company", "cz": "暑假我想去一家中国＿＿＿实习。", "note": ""}, {"l": "L19", "d": "D1", "w": "实习", "py": "shíxí", "pos": "v", "en": "to intern", "cz": "暑假我打算去公司＿＿＿，学点儿东西。", "note": ""}, {"l": "L19", "d": "D1", "w": "打工", "py": "dǎ gōng", "pos": "vo", "en": "to work at a temporary job (often part time)", "cz": "我周末在饭馆＿＿＿，一个小时十五块。", "note": ""}, {"l": "L19", "d": "D1", "w": "计划", "py": "jìhuà", "pos": "n/v", "en": "plan; to plan", "cz": "你暑假有什么＿＿＿？", "note": ""}, {"l": "L19", "d": "D1", "w": "暑假", "py": "shǔjià", "pos": "n", "en": "summer vacation", "cz": "＿＿＿我打算去中国旅行两个月。", "note": ""}, {"l": "L19", "d": "D1", "w": "打算", "py": "dǎsuàn", "pos": "v/n", "en": "to plan; plan", "cz": "你暑假＿＿＿去什么地方？", "note": ""}, {"l": "L19", "d": "D1", "w": "父母", "py": "fùmǔ", "pos": "n", "en": "parents, father and mother", "cz": "我的＿＿＿住在纽约，放假我就回去看他们。", "note": ""}, {"l": "L19", "d": "D1", "w": "首都", "py": "shǒudū", "pos": "n", "en": "capital city", "cz": "北京是中国的＿＿＿。", "note": ""}, {"l": "L19", "d": "D1", "w": "政治", "py": "zhèngzhì", "pos": "n", "en": "politics", "cz": "我对中国的＿＿＿和文化都很有兴趣。", "note": ""}, {"l": "L19", "d": "D1", "w": "文化", "py": "wénhuà", "pos": "n", "en": "culture", "cz": "去中国旅行可以了解中国＿＿＿。", "note": ""}, {"l": "L19", "d": "D1", "w": "名胜古迹", "py": "míngshèng gǔjì", "pos": "", "en": "famous scenic spots and historic sites", "cz": "北京有很多＿＿＿，比如长城。", "note": ""}, {"l": "L19", "d": "D1", "w": "有名", "py": "yǒumíng", "pos": "adj", "en": "famous, well-known", "cz": "长城是中国最＿＿＿的名胜古迹。", "note": ""}, {"l": "L19", "d": "D1", "w": "导游", "py": "dǎoyóu", "pos": "n", "en": "tour guide", "cz": "我们请了一个＿＿＿，他给我们介绍名胜古迹。", "note": ""}, {"l": "L19", "d": "D1", "w": "护照", "py": "hùzhào", "pos": "n", "en": "passport", "cz": "去别的国家旅行，得先办＿＿＿。", "note": ""}, {"l": "L19", "d": "D1", "w": "签证", "py": "qiānzhèng", "pos": "n", "en": "visa", "cz": "去中国旅行，除了护照，还得办＿＿＿。", "note": ""}, {"l": "L19", "d": "D1", "w": "旅行社", "py": "lǚxíngshè", "pos": "n", "en": "travel agency", "cz": "我打算去＿＿＿订机票。", "note": ""}, {"l": "L19", "d": "D1", "w": "订", "py": "dìng", "pos": "v", "en": "to reserve, to book", "cz": "我已经＿＿＿好了去北京的机票。", "note": ""}, {"l": "L19", "d": "D1", "w": "长城", "py": "Chángchéng", "pos": "pn", "en": "the Great Wall", "cz": "到了北京，我一定要去看＿＿＿。", "note": ""}, {"l": "L19", "d": "D1", "w": "香港", "py": "Xiānggǎng", "pos": "pn", "en": "Hong Kong", "cz": "从北京到＿＿＿要坐三个多小时的飞机。", "note": ""}, {"l": "L19", "d": "D1", "w": "台北", "py": "Táiběi", "pos": "pn", "en": "Taipei", "cz": "我下个月要去＿＿＿看朋友。", "note": ""}, {"l": "L19", "d": "D2", "w": "初", "py": "chū", "pos": "n", "en": "beginning", "cz": "我打算六月＿＿＿去中国，七月回来。", "note": ""}, {"l": "L19", "d": "D2", "w": "单程", "py": "dānchéng", "pos": "n", "en": "one-way trip", "cz": "你要买＿＿＿票还是往返票？", "note": ""}, {"l": "L19", "d": "D2", "w": "往返", "py": "wǎngfǎn", "pos": "v", "en": "make a round trip, go there and back", "cz": "买＿＿＿票比买两张单程票便宜。", "note": ""}, {"l": "L19", "d": "D2", "w": "航空", "py": "hángkōng", "pos": "n", "en": "aviation", "cz": "中国国际＿＿＿公司的飞机很新。", "note": ""}, {"l": "L19", "d": "D2", "w": "查", "py": "chá", "pos": "v", "en": "to check, to look into", "cz": "我在网上＿＿＿了一下，这个航班最便宜。", "note": ""}, {"l": "L19", "d": "D2", "w": "航班", "py": "hángbān", "pos": "n", "en": "scheduled flight", "cz": "这个＿＿＿上午十点起飞。", "note": ""}, {"l": "L19", "d": "D2", "w": "千", "py": "qiān", "pos": "nu", "en": "thousand", "cz": "这张往返机票一＿＿＿五百块。", "note": ""}, {"l": "L19", "d": "D2", "w": "直飞", "py": "zhí fēi", "pos": "", "en": "fly directly", "cz": "有没有从纽约＿＿＿北京的飞机？", "note": ""}, {"l": "L19", "d": "D2", "w": "打折", "py": "dǎ zhé", "pos": "vo", "en": "to sell at a discount", "cz": "现在买机票＿＿＿，比平常便宜多了。", "note": ""}, {"l": "L19", "d": "D2", "w": "转机", "py": "zhuǎn jī", "pos": "vo", "en": "change planes", "cz": "没有直飞的航班，你得在香港＿＿＿。", "note": ""}, {"l": "L19", "d": "D2", "w": "靠", "py": "kào", "pos": "v", "en": "to lean on, to be next to", "cz": "我想要一个＿＿＿窗户的座位。", "note": ""}, {"l": "L19", "d": "D2", "w": "窗户", "py": "chuānghu", "pos": "n", "en": "window", "cz": "坐飞机的时候，我喜欢坐在＿＿＿旁边。", "note": ""}, {"l": "L19", "d": "D2", "w": "走道", "py": "zǒudào", "pos": "n", "en": "aisle", "cz": "我常常得走动，所以喜欢坐＿＿＿旁边。", "note": ""}, {"l": "L19", "d": "D2", "w": "份", "py": "fèn", "pos": "m", "en": "(measure word for meal orders, jobs)", "cz": "请给我一＿＿＿素餐，我不吃肉。", "note": ""}, {"l": "L19", "d": "D2", "w": "素餐", "py": "sùcān", "pos": "n", "en": "vegetarian meal", "cz": "我不吃肉，坐飞机的时候都订＿＿＿。", "note": ""}, {"l": "L19", "d": "D2", "w": "旅馆", "py": "lǚguǎn", "pos": "n", "en": "hotel", "cz": "到了北京，我们住在机场附近的＿＿＿。", "note": ""}, {"l": "L19", "d": "D2", "w": "租", "py": "zū", "pos": "v", "en": "to rent", "cz": "到了那儿，我们打算＿＿＿一辆车。", "note": ""}, {"l": "L19", "d": "D2", "w": "中国国际航空公司", "py": "Zhōngguó Guójì Hángkōng Gōngsī", "pos": "pn", "en": "Air China", "cz": "＿＿＿的飞机可以从北京直飞纽约。", "note": ""}, {"l": "L19", "d": "D2", "w": "西北航空公司", "py": "Xīběi Hángkōng Gōngsī", "pos": "pn", "en": "Northwest Airlines", "cz": "我这次坐＿＿＿的飞机去中国。", "note": ""}, {"l": "L20", "d": "D1", "w": "行李", "py": "xíngli", "pos": "n", "en": "luggage", "cz": "我的＿＿＿太多了，可能会超重。", "note": ""}, {"l": "L20", "d": "D1", "w": "托运", "py": "tuōyùn", "pos": "v", "en": "to check (luggage)", "cz": "这个箱子太大，得＿＿＿。", "note": ""}, {"l": "L20", "d": "D1", "w": "包", "py": "bāo", "pos": "n", "en": "bag, sack, package", "cz": "这个＿＿＿不大，我可以带上飞机。", "note": ""}, {"l": "L20", "d": "D1", "w": "箱子", "py": "xiāngzi", "pos": "n", "en": "suitcase, box", "cz": "我的＿＿＿里都是书，重极了。", "note": ""}, {"l": "L20", "d": "D1", "w": "超重", "py": "chāozhòng", "pos": "v", "en": "to be overweight (of luggage)", "cz": "你的行李＿＿＿了，得多付一百块。", "note": "含 超 chāo to exceed"}, {"l": "L20", "d": "D1", "w": "登机牌", "py": "dēngjīpái", "pos": "n", "en": "boarding pass", "cz": "托运行李以后，他给了我＿＿＿。", "note": "含 牌 pái plate, card"}, {"l": "L20", "d": "D1", "w": "登机口", "py": "dēngjīkǒu", "pos": "n", "en": "boarding gate", "cz": "我的飞机在三号＿＿＿起飞。", "note": "含 口 kǒu opening, entrance"}, {"l": "L20", "d": "D1", "w": "哭", "py": "kū", "pos": "v", "en": "to cry, to weep", "cz": "妈妈送我上飞机的时候＿＿＿了。", "note": ""}, {"l": "L20", "d": "D1", "w": "地", "py": "de", "pos": "p", "en": "(particle to link adverbial and verb)", "cz": "他高高兴兴＿＿＿跟我们说再见。", "note": ""}, {"l": "L20", "d": "D1", "w": "照顾", "py": "zhàogu", "pos": "v", "en": "to look after, to care for", "cz": "你一个人在中国，要好好儿＿＿＿自己。", "note": ""}, {"l": "L20", "d": "D1", "w": "起飞", "py": "qǐfēi", "pos": "v", "en": "(of airplanes) to take off", "cz": "我的飞机十点＿＿＿，得早点儿到机场。", "note": ""}, {"l": "L20", "d": "D1", "w": "小心", "py": "xiǎoxīn", "pos": "v", "en": "to be careful", "cz": "一个人旅行，要＿＿＿一点儿。", "note": ""}, {"l": "L20", "d": "D1", "w": "一路平安", "py": "yí lù píng'ān", "pos": "", "en": "have a good trip, bon voyage", "cz": "快上飞机吧，祝你＿＿＿！", "note": ""}, {"l": "L20", "d": "D2", "w": "叔叔", "py": "shūshu", "pos": "n", "en": "uncle", "cz": "到了北京，我＿＿＿和阿姨来机场接我。", "note": ""}, {"l": "L20", "d": "D2", "w": "阿姨", "py": "āyí", "pos": "n", "en": "aunt", "cz": "我叔叔和＿＿＿在机场等了我半天。", "note": ""}, {"l": "L20", "d": "D2", "w": "欢迎", "py": "huānyíng", "pos": "v", "en": "to welcome", "cz": "＿＿＿你到北京来！", "note": ""}, {"l": "L20", "d": "D2", "w": "瘦", "py": "shòu", "pos": "adj", "en": "thin, skinny, lean", "cz": "你怎么这么＿＿＿了？是不是没好好儿吃饭？", "note": ""}, {"l": "L20", "d": "D2", "w": "爷爷", "py": "yéye", "pos": "n", "en": "paternal grandfather", "cz": "我＿＿＿和奶奶今年八十岁了，身体很好。", "note": ""}, {"l": "L20", "d": "D2", "w": "奶奶", "py": "nǎinai", "pos": "n", "en": "paternal grandmother", "cz": "爷爷＿＿＿做的饭好吃极了。", "note": ""}, {"l": "L20", "d": "D2", "w": "烤鸭", "py": "kǎoyā", "pos": "n", "en": "roast duck", "cz": "到了北京，一定要吃北京＿＿＿。", "note": ""}, {"l": "L20", "d": "D2", "w": "首都机场", "py": "Shǒudū Jīchǎng", "pos": "pn", "en": "the Capital Airport (in Beijing)", "cz": "飞机到了北京＿＿＿，叔叔来接我。", "note": ""}, {"l": "IC3-L1", "d": "Q1", "w": "开学", "py": "kāi xué", "pos": "vo", "en": "to begin a new semester", "cz": "下个星期就要＿＿＿了，我得先去买书。", "note": ""}, {"l": "IC3-L1", "d": "Q1", "w": "新生", "py": "xīnshēng", "pos": "n", "en": "new student", "cz": "他是今年的＿＿＿，刚来学校两个星期。", "note": ""}, {"l": "IC3-L1", "d": "Q1", "w": "辆", "py": "liàng", "pos": "m", "en": "(measure word for vehicles)", "cz": "我想买一＿＿＿旧车，开车去学校比较方便。", "note": ""}, {"l": "IC3-L1", "d": "Q1", "w": "研究生", "py": "yánjiūshēng", "pos": "n", "en": "graduate student", "cz": "他不是大学生，他是＿＿＿。", "note": ""}, {"l": "IC3-L1", "d": "Q1", "w": "出生", "py": "chūshēng", "pos": "v", "en": "to be born", "cz": "我＿＿＿在美国，可是我父母是从中国来的。", "note": ""}, {"l": "IC3-L1", "d": "Q1", "w": "弓", "py": "gōng", "pos": "n", "en": "bow (for archery)", "cz": "「张」这个字是「＿＿＿」和「长」两个部分。", "note": "用法：弓长张"}, {"l": "IC3-L1", "d": "Q1", "w": "长", "py": "cháng", "pos": "adj", "en": "long", "cz": "从我家到学校要开两个小时，路很＿＿＿。", "note": ""}, {"l": "IC3-L1", "d": "Q1", "w": "校外", "py": "xiào wài", "pos": "", "en": "off campus", "cz": "我今年住在＿＿＿，房租比宿舍便宜。", "note": ""}, {"l": "IC3-L1", "d": "Q1", "w": "校内", "py": "xiào nèi", "pos": "", "en": "on campus", "cz": "住在＿＿＿很方便，走路五分钟就到教室。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "安全", "py": "ānquán", "pos": "adj", "en": "safe", "cz": "晚上一个人走路回宿舍不太＿＿＿。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "比较", "py": "bǐjiào", "pos": "adv/v", "en": "relatively, rather; to compare", "cz": "住在校外＿＿＿自由，可是得自己做饭。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "省钱", "py": "shěng qián", "pos": "vo", "en": "to save money, to economize", "cz": "自己做饭比在外边吃＿＿＿。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "自由", "py": "zìyóu", "pos": "adj", "en": "free, unconstrained", "cz": "住在校外很＿＿＿，几点回家都可以。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "不见得", "py": "bújiànde", "pos": "", "en": "not necessarily", "cz": "住在校外＿＿＿省钱，因为还得买车。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "好处", "py": "hǎochu", "pos": "n", "en": "advantage, benefit", "cz": "住在校内也有＿＿＿：走路就能到教室。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "适应", "py": "shìyìng", "pos": "v", "en": "to adapt, to become accustomed to", "cz": "刚开学的时候，新生还不太＿＿＿这里的生活。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "生活", "py": "shēnghuó", "pos": "n/v", "en": "(day-to-day) life; to live", "cz": "大学的＿＿＿跟以前很不一样。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "搬家", "py": "bān jiā", "pos": "vo", "en": "to move (one's residence)", "cz": "这个周末我要＿＿＿，你能来帮忙吗？", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "帮忙", "py": "bāng máng", "pos": "vo", "en": "to help", "cz": "这个箱子我一个人搬不动，请你来＿＿＿。", "note": ""}, {"l": "IC3-L1", "d": "Q2", "w": "哎", "py": "āi", "pos": "excl", "en": "(particle expressing surprise or reminding)", "cz": "＿＿＿，你怎么把书拉在教室里了？", "note": ""}, {"l": "IC3-L1", "d": "其他", "w": "拉", "py": "là", "pos": "v", "en": "to leave (something) behind inadvertently", "cz": "我把手机＿＿＿在宿舍里了，没办法给你打电话。", "note": "用法：（把）…拉在＋地方"}, {"l": "IC3-L1", "d": "其他", "w": "张天明", "py": "Zhāng Tiānmíng", "pos": "pn", "en": "(a personal name)", "cz": "＿＿＿是从纽约来的新生。", "note": ""}, {"l": "IC3-L1", "d": "其他", "w": "柯林", "py": "Kē Lín", "pos": "pn", "en": "(a personal name)", "cz": "＿＿＿是张天明的同学，他也学中文。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "同屋", "py": "tóngwū", "pos": "n", "en": "roommate", "cz": "我的＿＿＿晚上常常很晚才睡觉。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "摆", "py": "bǎi", "pos": "v", "en": "to put, to place", "cz": "我把书桌＿＿＿在窗户旁边。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "被子", "py": "bèizi", "pos": "n", "en": "comforter, quilt", "cz": "天气冷了，我得再买一条＿＿＿。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "毯子", "py": "tǎnzi", "pos": "n", "en": "blanket", "cz": "我床上有一条蓝色的＿＿＿。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "衣柜", "py": "yīguì", "pos": "n", "en": "wardrobe", "cz": "我的衣服都挂在＿＿＿里。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "柜子", "py": "guìzi", "pos": "n", "en": "cabinet, cupboard", "cz": "日用品我都放在＿＿＿里。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "挂", "py": "guà", "pos": "v", "en": "to hang, to hang up", "cz": "我把大衣＿＿＿在门后边。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "门", "py": "mén", "pos": "n", "en": "door", "cz": "我的房间在楼上，＿＿＿旁边有一个柜子。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "空", "py": "kōng", "pos": "adj", "en": "empty", "cz": "这个柜子是＿＿＿的，你可以放东西。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "空调", "py": "kōngtiáo", "pos": "n", "en": "air conditioning", "cz": "夏天太热了，房间没有＿＿＿，我睡不着。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "栋", "py": "dòng", "pos": "m", "en": "(measure word for buildings)", "cz": "我住在那＿＿＿楼的三层。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "旧", "py": "jiù", "pos": "adj", "en": "old (of things)", "cz": "这张书桌很＿＿＿，可是还能用。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "恐怕", "py": "kǒngpà", "pos": "adv", "en": "I'm afraid that, probably", "cz": "今天太晚了，＿＿＿买不到日用品了。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "日用品", "py": "rìyòngpǐn", "pos": "n", "en": "daily necessities", "cz": "搬进宿舍以前，得先买好＿＿＿。", "note": ""}, {"l": "IC3-L2", "d": "Q1", "w": "文具", "py": "wénjù", "pos": "n", "en": "stationery, writing supplies", "cz": "开学以前我买了很多＿＿＿：笔、本子、纸。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "洗", "py": "xǐ", "pos": "v", "en": "to wash", "cz": "这些衣服我还没＿＿＿，明天再说吧。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "层", "py": "céng", "pos": "m", "en": "(measure word for stories of a building)", "cz": "我住在这栋楼的第五＿＿＿。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "台", "py": "tái", "pos": "m", "en": "(measure word for machines)", "cz": "宿舍楼下有两＿＿＿洗衣机。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "洗衣机", "py": "xǐyījī", "pos": "n", "en": "washing machine", "cz": "我在楼下用＿＿＿洗衣服，很方便。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "干衣机", "py": "gānyījī", "pos": "n", "en": "clothes dryer", "cz": "洗完以后可以用＿＿＿，衣服很快就干了。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "马路", "py": "mǎlù", "pos": "n", "en": "road, street", "cz": "学校对面的那条＿＿＿上有很多饭馆儿。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "一般", "py": "yìbān", "pos": "adv", "en": "generally", "cz": "我＿＿＿六点起床，七点吃早饭。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "真的", "py": "zhēn de", "pos": "adv", "en": "really, truly", "cz": "这儿的中国菜＿＿＿很地道。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "着急", "py": "zháojí", "pos": "v", "en": "to worry", "cz": "别＿＿＿，我们还有半个小时。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "餐馆儿", "py": "cānguǎnr", "pos": "n", "en": "restaurant", "cz": "学校附近有一家中国＿＿＿，菜很好吃。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "地道", "py": "dìdao", "pos": "adj", "en": "authentic, genuine", "cz": "那家饭馆儿的中国菜很＿＿＿，跟在中国吃的一样。", "note": ""}, {"l": "IC3-L2", "d": "Q2", "w": "过几天", "py": "guò jǐ tiān", "pos": "", "en": "in a few days", "cz": "我这个星期很忙，＿＿＿再去看你。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "正好", "py": "zhènghǎo", "pos": "adv", "en": "coincidentally", "cz": "我＿＿＿也要去图书馆，我们一起走吧。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "门口", "py": "ménkǒu", "pos": "n", "en": "doorway, entrance", "cz": "我在饭馆儿＿＿＿等你，你别进去。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "留学生", "py": "liúxuéshēng", "pos": "n", "en": "study-abroad student", "cz": "他是从德国来的＿＿＿，中文说得很好。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "菜单", "py": "càidān", "pos": "n", "en": "menu", "cz": "服务员，请给我们一张＿＿＿。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "鸡", "py": "jī", "pos": "n", "en": "chicken", "cz": "我不吃牛肉，我们点一个＿＿＿吧。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "清蒸", "py": "qīngzhēng", "pos": "v", "en": "to steam (food without heavy sauce)", "cz": "我们点一个＿＿＿鱼吧，比较清淡。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "味道", "py": "wèidao", "pos": "n", "en": "taste, flavor (of food)", "cz": "这个菜的＿＿＿好极了，你也尝尝。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "芥兰", "py": "jièlán", "pos": "n", "en": "Chinese broccoli", "cz": "我想点一个青菜，＿＿＿怎么样？", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "嫩", "py": "nèn", "pos": "adj", "en": "tender", "cz": "这个鸡肉做得很＿＿＿，一点儿也不老。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "香", "py": "xiāng", "pos": "adj", "en": "fragrant, pleasant-smelling", "cz": "刚做好的菜真＿＿＿，我饿了。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "菠菜", "py": "bōcài", "pos": "n", "en": "spinach", "cz": "＿＿＿豆腐汤是这家餐馆儿最有名的菜。", "note": ""}, {"l": "IC3-L3", "d": "Q1", "w": "叫（菜）", "py": "jiào (cài)", "pos": "v(o)", "en": "to order (food)", "cz": "我们人不多，别＿＿＿太多菜。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "新鲜", "py": "xīnxian", "pos": "adj", "en": "fresh", "cz": "这儿的鱼很＿＿＿，都是今天买的。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "有机", "py": "yǒujī", "pos": "adj", "en": "organic", "cz": "这些青菜是＿＿＿的，所以贵一点儿。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "清淡", "py": "qīngdàn", "pos": "adj", "en": "light in flavor", "cz": "我不能吃辣的，请做得＿＿＿一点儿。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "咸", "py": "xián", "pos": "adj", "en": "salty", "cz": "这个汤太＿＿＿了，我喝不下。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "油", "py": "yóu", "pos": "n/adj", "en": "oil; oily", "cz": "我不喜欢太＿＿＿的菜，吃了不舒服。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "餐巾", "py": "cānjīn", "pos": "n", "en": "napkin", "cz": "请给我一张＿＿＿，我的手脏了。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "筷子", "py": "kuàizi", "pos": "n", "en": "chopsticks", "cz": "我用＿＿＿用得还不太好。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "开玩笑", "py": "kāi wánxiào", "pos": "vo", "en": "to crack a joke, to joke", "cz": "他常常跟同学＿＿＿，很有意思。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "各", "py": "gè", "pos": "pr", "en": "each, every", "cz": "我们班的同学＿＿＿有＿＿＿的口味。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "口味", "py": "kǒuwèi", "pos": "n", "en": "(personal) taste", "cz": "每个人的＿＿＿不一样，有的人爱吃辣的。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "比方说", "py": "bǐfāng shuō", "pos": "", "en": "for example", "cz": "我喜欢清淡的菜，＿＿＿清蒸鱼。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "辣", "py": "là", "pos": "adj", "en": "spicy", "cz": "四川菜很＿＿＿，我吃不了。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "考虑", "py": "kǎolǜ", "pos": "v", "en": "to consider", "cz": "你先＿＿＿一下，想好了再告诉我。", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "主意", "py": "zhǔyi", "pos": "n", "en": "idea", "cz": "去那家新开的餐馆儿？这个＿＿＿不错！", "note": ""}, {"l": "IC3-L3", "d": "Q2", "w": "微信", "py": "Wēixìn", "pos": "pn", "en": "WeChat", "cz": "我用＿＿＿跟中国朋友聊天儿。", "note": "专有名词：能认读即可"}, {"l": "IC3-L3", "d": "Q2", "w": "丽莎", "py": "Lìshā", "pos": "pn", "en": "(a personal name)", "cz": "＿＿＿是柯林的朋友，她也喜欢吃中国菜。", "note": "专有名词：能认读即可"}, {"l": "IC3-L3", "d": "Q2", "w": "林雪梅", "py": "Lín Xuěméi", "pos": "pn", "en": "(a personal name)", "cz": "＿＿＿是从杭州来的留学生。", "note": "专有名词：能认读即可"}, {"l": "IC3-L3", "d": "Q2", "w": "杭州", "py": "Hángzhōu", "pos": "pn", "en": "Hangzhou", "cz": "林雪梅是＿＿＿人，那儿的菜比较清淡。", "note": "专有名词：能认读即可"}, {"l": "IC3-L3", "d": "Q2", "w": "四川", "py": "Sìchuān", "pos": "pn", "en": "Sichuan", "cz": "＿＿＿菜很辣，我第一次吃的时候喝了三杯水。", "note": "专有名词：能认读即可"}, {"l": "IC3-L3", "d": "其他", "w": "湖南", "py": "Húnán", "pos": "pn", "en": "Hunan", "cz": "四川菜跟＿＿＿菜都很辣。", "note": ""}, {"l": "IC3-L3", "d": "其他", "w": "广东", "py": "Guǎngdōng", "pos": "pn", "en": "Guangdong", "cz": "＿＿＿菜比较清淡，不太辣。", "note": ""}];
+
 const BLANK = "＿＿＿";
 const params = new URLSearchParams(location.search);
 let sel = params.get("set") || "all";
@@ -145,7 +187,6 @@ let mode = params.get("mode") || "flip";
 let onlyHard = false, idx = 0, order = [], flipped = false;
 let marked = new Set(), score = {ok:0, total:0}, qcur = null, qlock = false;
 
-/* ---------- 发音 ---------- */
 function speak(text){
   if(!("speechSynthesis" in window)) return;
   const u = new SpeechSynthesisUtterance(text.replace(/＿+/g, "什么"));
@@ -173,7 +214,7 @@ function chip(txt, val){
     b.classList.add("on"); rebuild(); };
   return b;
 }
-lessonsEl.appendChild(chip("全部", "all"));
+lessonsEl.appendChild(chip("All", "all"));
 keys.forEach(k => lessonsEl.appendChild(chip(k, k)));
 
 document.querySelectorAll("[data-dir]").forEach(b => {
@@ -221,12 +262,12 @@ function render(){
   if (!p.length) return;
   const c = cur();
   card.classList.toggle("flip", flipped);
-  const tag = c.l + "-" + c.d + (marked.has(c.w + c.l + c.d) ? " · 已标记" : "");
+  const tag = c.l + "-" + c.d + (marked.has(c.w + c.l + c.d) ? " · marked" : "");
   document.getElementById("tagF").textContent = tag;
   document.getElementById("tagB").textContent = tag;
   const filled = esc(c.cz).split(BLANK).join("<b>" + esc(c.w) + "</b>");
   const exBlock = '<div class="ex"><span>' + filled + '</span>' +
-    '<button class="exspk" data-say="' + esc(c.cz).split(BLANK).join(esc(c.w)) + '" title="听句子"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2a7 7 0 0 1 0 14v2a9 9 0 0 0 0-18z"/></svg></button></div>';
+    '<button class="exspk" data-say="' + esc(c.cz).split(BLANK).join(esc(c.w)) + '" title="Play sentence"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2a7 7 0 0 1 0 14v2a9 9 0 0 0 0-18z"/></svg></button></div>';
   let front, back;
   if (dir === "cz"){
     front = '<div class="cloze">' + esc(c.cz) + '</div>';
@@ -236,15 +277,15 @@ function render(){
     front = '<div class="word">' + esc(c.w) + '</div>';
     back = '<div class="py">' + esc(c.py) + '</div><div class="en">' + esc(c.en) + '</div>' + exBlock;
   } else {
-    front = '<div class="en-front">' + esc(c.en) + '</div>';
-    back = '<div class="word">' + esc(c.w) + '</div><div class="py">' + esc(c.py) + '</div>' + exBlock;
+    front = '<div class="py py-lg">' + esc(c.py) + '</div><div class="en">' + esc(c.en) + '</div>';
+    back = '<div class="word">' + esc(c.w) + '</div>' + exBlock;
   }
   if (c.note) back += '<div class="note">' + esc(c.note) + '</div>';
   document.getElementById("frontBody").innerHTML = front;
   document.getElementById("backBody").innerHTML = back;
   document.getElementById("count").textContent = (idx + 1) + " / " + p.length;
   document.getElementById("mark").textContent =
-    marked.has(c.w + c.l + c.d) ? "取消标记" : "标记「还不会」";
+    marked.has(c.w + c.l + c.d) ? "Unmark" : "Mark as unsure";
   document.querySelectorAll(".exspk").forEach(b =>
     b.onclick = ev => { ev.stopPropagation(); speak(b.dataset.say); });
   document.getElementById("spkF").style.display = (dir === "en") ? "none" : "";
@@ -270,8 +311,8 @@ document.addEventListener("keydown", e => {
 function newQuestion(){
   const p = pool(), box = document.getElementById("opts");
   if (p.length < 4){ document.getElementById("qtext").textContent =
-    "这个范围的词太少，请选「全部」或别的课文。"; box.innerHTML = "";
-    document.getElementById("fb").textContent = ""; return; }
+    "Not enough words in this set. Choose All or another lesson."; box.innerHTML = "";
+    document.getElementById("fb").textContent = ""; document.getElementById("score").textContent = ""; return; }
   qlock = false;
   qcur = p[Math.floor(Math.random() * p.length)];
   const wrong = p.filter(x => x.w !== qcur.w).sort(() => Math.random() - .5).slice(0, 3);
@@ -284,17 +325,17 @@ function newQuestion(){
     b.onclick = () => {
       if (qlock) return; qlock = true; score.total++;
       if (o.w === qcur.w){ b.classList.add("ok"); score.ok++;
-        document.getElementById("fb").innerHTML = "对了！ <b>" + esc(qcur.w) + "</b> " + esc(qcur.py) + " — " + esc(qcur.en); }
+        document.getElementById("fb").innerHTML = "Correct. <b>" + esc(qcur.w) + "</b> " + esc(qcur.py) + " · " + esc(qcur.en); }
       else { b.classList.add("no");
         [...box.children].forEach(x => { if (x.textContent === qcur.w) x.classList.add("ok"); });
-        document.getElementById("fb").innerHTML = "应该是 <b>" + esc(qcur.w) + "</b> " + esc(qcur.py) + " — " + esc(qcur.en); }
+        document.getElementById("fb").innerHTML = "Answer: <b>" + esc(qcur.w) + "</b> " + esc(qcur.py) + " · " + esc(qcur.en); }
       speak(qcur.w);
-      document.getElementById("score").textContent = "得分：" + score.ok + " / " + score.total;
+      document.getElementById("score").textContent = "Score: " + score.ok + " / " + score.total;
     };
     box.appendChild(b);
   });
   document.getElementById("fb").textContent = "";
-  document.getElementById("score").textContent = "得分：" + score.ok + " / " + score.total;
+  document.getElementById("score").textContent = "Score: " + score.ok + " / " + score.total;
 }
 document.getElementById("qnext").onclick = newQuestion;
 document.getElementById("qreset").onclick = () => { score = {ok:0, total:0}; newQuestion(); };
