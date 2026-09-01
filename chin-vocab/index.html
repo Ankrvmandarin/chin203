@@ -1,0 +1,529 @@
+<title>CHIN 212 生詞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,16..72,400;0,16..72,500;1,16..72,400&family=Noto+Serif+SC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#EFEEE6; --surface:#FBFAF4; --surface-2:#F4F3EB;
+  --ink:#22261F; --ink-soft:#5E6258; --ink-faint:#8B8E82;
+  --line:#DAD8CC; --line-strong:#C7C5B7;
+  --accent:#BE4229; --accent-ink:#fff; --accent-soft:rgba(190,66,41,.10);
+  --jade:#2F7C66; --jade-soft:rgba(47,124,102,.13);
+  --shadow:rgba(40,42,30,.10);
+  --f-cjk:"Noto Serif SC","Songti SC","STSong",serif;
+  --f-serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15170F; --surface:#1E211A; --surface-2:#242720;
+  --ink:#EAE9DE; --ink-soft:#A0A398; --ink-faint:#767a6d;
+  --line:#33362C; --line-strong:#42463a;
+  --accent:#E06B50; --accent-ink:#1a1005; --accent-soft:rgba(224,107,80,.15);
+  --jade:#74BA9F; --jade-soft:rgba(116,186,159,.15);
+  --shadow:rgba(0,0,0,.45);
+}}
+:root[data-theme="dark"]{
+  --paper:#15170F; --surface:#1E211A; --surface-2:#242720;
+  --ink:#EAE9DE; --ink-soft:#A0A398; --ink-faint:#767a6d;
+  --line:#33362C; --line-strong:#42463a;
+  --accent:#E06B50; --accent-ink:#1a1005; --accent-soft:rgba(224,107,80,.15);
+  --jade:#74BA9F; --jade-soft:rgba(116,186,159,.15);
+  --shadow:rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);
+  -webkit-font-smoothing:antialiased;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* ---- app bar ---- */
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.appbar{border-bottom:1px solid var(--line);background:var(--paper)}
+.appbar .wrap{display:flex;align-items:baseline;gap:16px;padding-top:20px;padding-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand .cn{font-family:var(--f-cjk);font-weight:700;font-size:26px;letter-spacing:.04em}
+.brand .en{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-faint)}
+.brand .seal{display:inline-block;width:9px;height:9px;background:var(--accent);border-radius:2px;transform:translateY(-3px)}
+.spacer{flex:1}
+.ghost{background:transparent;border:1px solid var(--line-strong);color:var(--ink-soft);
+  border-radius:8px;padding:7px 12px;font-size:13px;display:inline-flex;align-items:center;gap:7px}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- toolbar ---- */
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--ink-soft);padding:7px 16px;border-radius:7px;
+  font-size:14px;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px var(--shadow)}
+.rowline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;-ms-overflow-style:none;scrollbar-width:thin}
+.chip{white-space:nowrap;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);
+  border-radius:20px;padding:6px 13px;font-size:13px;display:inline-flex;gap:7px;align-items:center}
+.chip .n{font-size:11px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="true"] .n{color:var(--accent-ink);opacity:.8}
+.chip .cn{font-family:var(--f-cjk)}
+.search{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:9px;padding:0 12px}
+.search input{border:0;background:transparent;color:var(--ink);font-size:14px;padding:9px 0;width:100%;outline:0}
+.search svg{width:15px;height:15px;color:var(--ink-faint);flex:none}
+
+main{padding:28px 0 64px}
+
+/* ---- flashcards ---- */
+.deckhead{display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.deckhead .who{display:flex;align-items:baseline;gap:10px}
+.deckhead .who .cn{font-family:var(--f-cjk);font-size:18px;font-weight:500}
+.deckhead .who .id{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.counter{font-variant-numeric:tabular-nums;color:var(--ink-soft);font-size:14px}
+.counter b{color:var(--ink)}
+.knownpill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--jade);
+  background:var(--jade-soft);border-radius:20px;padding:5px 11px;font-variant-numeric:tabular-nums}
+.progress{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .3s ease}
+
+.cardstage{perspective:1600px}
+.card{width:100%;min-height:340px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 8px 30px -14px var(--shadow);position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:44px 32px;gap:22px;transition:transform .18s ease,border-color .18s ease}
+.card:hover{border-color:var(--line-strong)}
+.card .kbd{position:absolute;top:14px;right:16px;font-size:11px;color:var(--ink-faint);letter-spacing:.04em}
+.card .ltag{position:absolute;top:14px;left:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint)}
+.face-cn{font-family:var(--f-cjk);font-weight:500;font-size:clamp(58px,15vw,108px);line-height:1.05;letter-spacing:.02em}
+.face-en{font-family:var(--f-serif);font-size:clamp(24px,5vw,36px);max-width:22ch;line-height:1.25}
+.reveal{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transform:translateY(6px);
+  transition:opacity .25s ease,transform .25s ease;max-width:34ch}
+.card.revealed .reveal{opacity:1;transform:none}
+.card:not(.revealed) .reveal{pointer-events:none}
+.pinyin{font-family:var(--f-serif);font-style:italic;font-size:clamp(20px,4.5vw,30px);color:var(--accent)}
+.pos{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+  border:1px solid var(--line-strong);border-radius:20px;padding:3px 10px}
+.gloss{font-family:var(--f-serif);font-size:clamp(17px,3.6vw,21px);color:var(--ink)}
+.face-back-cn{font-family:var(--f-cjk);font-size:clamp(34px,8vw,56px);font-weight:500}
+.hint{font-size:13px;color:var(--ink-faint)}
+.divider{width:34px;height:1px;background:var(--line-strong)}
+
+.controls{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:20px}
+.nav{display:flex;gap:10px}
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:11px;
+  padding:12px 18px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);flex:1;justify-content:center}
+.btn.primary:hover{filter:brightness(1.06);color:var(--accent-ink)}
+.btn.star[aria-pressed="true"]{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.optbar{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:16px;flex-wrap:wrap;
+  font-size:13px;color:var(--ink-soft)}
+.toggle{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--ink-soft);padding:6px 11px;font-size:12.5px}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.link{background:none;border:0;color:var(--ink-soft);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
+
+/* ---- list ---- */
+.tablewrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);font-weight:600;padding:11px 16px;border-bottom:1px solid var(--line)}
+.lgroup td{background:var(--surface-2);font-family:var(--f-cjk);font-weight:500;padding:9px 16px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lgroup .id{font-family:var(--f-ui);font-size:11px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-right:10px}
+.lgroup .n{font-family:var(--f-ui);font-size:12px;color:var(--ink-faint);float:right;font-weight:400}
+tbody tr.row{border-top:1px solid var(--line)}
+tbody tr.row:hover{background:var(--surface-2)}
+td{padding:10px 16px;vertical-align:middle}
+td.cn{font-family:var(--f-cjk);font-size:20px;font-weight:500;width:1%;white-space:nowrap}
+td.py{font-family:var(--f-serif);font-style:italic;color:var(--accent);white-space:nowrap;width:1%}
+td.po{width:1%}
+td.po span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+  border:1px solid var(--line-strong);border-radius:12px;padding:2px 7px;white-space:nowrap}
+td.en{color:var(--ink);font-family:var(--f-serif)}
+td.st{width:1%}
+.starbtn{background:none;border:0;color:var(--ink-faint);font-size:17px;line-height:1;padding:4px}
+.starbtn[aria-pressed="true"]{color:var(--jade)}
+.emptyrow td{text-align:center;color:var(--ink-faint);padding:40px}
+
+/* ---- quiz ---- */
+.quizcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px 26px;
+  box-shadow:0 8px 30px -16px var(--shadow)}
+.quiztop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--ink-soft)}
+.quiztop .score{font-variant-numeric:tabular-nums}
+.qprompt{text-align:center;padding:26px 0 30px}
+.qprompt .cn{font-family:var(--f-cjk);font-size:clamp(46px,11vw,74px);font-weight:500}
+.qprompt .py{font-family:var(--f-serif);font-style:italic;color:var(--accent);font-size:20px;margin-top:8px}
+.qprompt .ask{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.options{display:grid;gap:11px}
+.opt{text-align:left;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  border-radius:11px;padding:14px 16px;font-size:15.5px;font-family:var(--f-serif);display:flex;gap:12px;align-items:center}
+.opt .k{font-family:var(--f-ui);font-size:12px;color:var(--ink-faint);border:1px solid var(--line-strong);
+  border-radius:6px;width:22px;height:22px;display:grid;place-items:center;flex:none}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.correct{border-color:var(--jade);background:var(--jade-soft)}
+.opt.correct .k{border-color:var(--jade);color:var(--jade)}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct,.opt.wrong{opacity:1}
+.quizfoot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.result{text-align:center;padding:20px 0}
+.result .big{font-family:var(--f-cjk);font-size:56px;font-weight:700;color:var(--accent)}
+.result .lbl{color:var(--ink-soft);margin:6px 0 20px}
+
+/* ---- dictation ---- */
+.playbtn{width:78px;height:78px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);
+  color:var(--accent);font-size:26px;display:inline-grid;place-items:center;box-shadow:0 6px 18px -10px var(--shadow);
+  transition:transform .12s ease,background .12s ease}
+.playbtn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.playbtn:active{transform:scale(.94)}
+.dinput{width:100%;margin-top:16px;background:var(--surface-2);border:1px solid var(--line-strong);
+  border-radius:11px;padding:14px 16px;font-size:19px;font-family:var(--f-cjk);color:var(--ink);outline:0}
+.dinput:focus{border-color:var(--accent);background:var(--surface)}
+.dinput:disabled{opacity:.7}
+.dfeedback{text-align:center;margin-top:16px;font-weight:600;font-size:15px}
+.dfeedback.ok{color:var(--jade)} .dfeedback.no{color:var(--accent)}
+.danswer{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;justify-content:center;text-align:center}
+.danswer .cn{font-family:var(--f-cjk);font-size:30px;font-weight:500}
+.danswer .py{font-family:var(--f-serif);font-style:italic;color:var(--accent);font-size:19px}
+.danswer .pos{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+  border:1px solid var(--line-strong);border-radius:12px;padding:2px 8px}
+.danswer .gl{font-family:var(--f-serif);font-size:17px;flex-basis:100%;color:var(--ink)}
+.danswer .lt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);flex-basis:100%}
+
+.foot{border-top:1px solid var(--line);color:var(--ink-faint);font-size:12.5px}
+.foot .wrap{padding:20px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.foot .cn{font-family:var(--f-cjk)}
+
+@media (max-width:560px){
+  .controls{grid-template-columns:1fr}
+  .nav{justify-content:space-between}
+  td.en{font-size:14px}
+  .card{min-height:290px;padding:36px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="appbar"><div class="wrap">
+  <div class="brand">
+    <span class="cn">生詞複習<span class="seal"></span></span>
+    <span class="en">CHIN 212 · L11–L20</span>
+  </div>
+  <div class="spacer"></div>
+  <button class="ghost" id="themeBtn" aria-label="Switch light or dark theme"><span id="themeIcon">◐</span><span id="themeTxt">Theme</span></button>
+</div></header>
+
+<div class="toolbar"><div class="wrap">
+  <div class="rowline">
+    <div class="tabs" role="tablist" aria-label="Study mode">
+      <button role="tab" data-mode="cards" aria-selected="true">Flashcards</button>
+      <button role="tab" data-mode="list" aria-selected="false">Word list</button>
+      <button role="tab" data-mode="dict" aria-selected="false">Dictation</button>
+      <button role="tab" data-mode="quiz" aria-selected="false">Quiz</button>
+    </div>
+    <label class="search" id="searchBox" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Search character, pinyin, or meaning…" autocomplete="off">
+    </label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by lesson"></div>
+</div></div>
+
+<main class="wrap">
+  <section id="view-cards"></section>
+  <section id="view-list" hidden></section>
+  <section id="view-dict" hidden></section>
+  <section id="view-quiz" hidden></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>478 <span class="cn">生詞</span> · 9 lessons (L17 skipped) · progress saved in this browser</span>
+  <span>CHIN 212 中级中文 · 复习工具</span>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+/* ---------- model ---------- */
+const DATA = window.VOCAB || [];
+const ALL=[]; DATA.forEach(L=>L.cards.forEach(c=>ALL.push({
+  t:c.t,p:c.p,pos:c.pos,g:c.g,lid:L.id,ltitle:L.title,key:L.id+"::"+c.t})));
+const LMETA=DATA.map(L=>({id:L.id,title:L.title,n:L.cards.length}));
+
+/* ---------- storage ---------- */
+const LS_KNOWN="chin212_known_v1", LS_THEME="chin212_theme_v1";
+function loadKnown(){try{return new Set(JSON.parse(localStorage.getItem(LS_KNOWN)||"[]"))}catch(e){return new Set()}}
+function saveKnown(){try{localStorage.setItem(LS_KNOWN,JSON.stringify([...known]))}catch(e){}}
+const known=loadKnown();
+
+/* ---------- state ---------- */
+const S={mode:"cards",lesson:"all",dir:"zh2en",onlyUnknown:false,shuffled:false,
+  order:[],idx:0,revealed:false,query:""};
+
+/* ---------- theme ---------- */
+(function initTheme(){let t;try{t=localStorage.getItem(LS_THEME)}catch(e){}
+  if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
+  paintTheme();})();
+function paintTheme(){const el=document.documentElement.getAttribute("data-theme");
+  const dark = el==="dark" || (!el && matchMedia("(prefers-color-scheme:dark)").matches);
+  themeIcon.textContent = dark?"☾":"☀";}
+themeBtn.onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");
+  const dark = cur==="dark" || (!cur && matchMedia("(prefers-color-scheme:dark)").matches);
+  const next = dark?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem(LS_THEME,next)}catch(e){} paintTheme();};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+function pool(){return ALL.filter(c=>S.lesson==="all"||c.lid===S.lesson);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- chips ---------- */
+function buildChips(){const box=$("#chips");box.innerHTML="";
+  const mk=(id,label,n,cn)=>{const b=el("button","chip");b.dataset.lesson=id;
+    b.setAttribute("aria-pressed",S.lesson===id);
+    b.innerHTML=(cn?`<span class="cn">${label}</span>`:label)+(n!=null?` <span class="n">${n}</span>`:"");
+    b.onclick=()=>{S.lesson=id;S.idx=0;S.revealed=false;quiz=null;dict=null;
+      if(window.speechSynthesis)speechSynthesis.cancel();rebuild();syncChips();render();};return b;};
+  box.appendChild(mk("all","All",ALL.length,false));
+  LMETA.forEach(L=>box.appendChild(mk(L.id,`${L.id} · ${L.title}`,L.n,true)));
+}
+function syncChips(){document.querySelectorAll("#chips .chip").forEach(c=>
+  c.setAttribute("aria-pressed",c.dataset.lesson===S.lesson));}
+
+/* ---------- deck ---------- */
+function rebuild(){let d=pool();if(S.onlyUnknown)d=d.filter(c=>!known.has(c.key));
+  if(S.shuffled)shuffle(d);S.order=d;if(S.idx>=d.length)S.idx=0;}
+
+/* ---------- render dispatch ---------- */
+function render(){["cards","list","dict","quiz"].forEach(m=>$("#view-"+m).hidden=(m!==S.mode));
+  $("#searchBox").hidden=(S.mode!=="list");
+  if(S.mode==="cards")renderCards();
+  else if(S.mode==="list")renderList();
+  else if(S.mode==="dict")renderDict();
+  else renderQuiz();}
+
+/* ---------- FLASHCARDS ---------- */
+function renderCards(){const v=$("#view-cards");const d=S.order;
+  if(!d.length){v.innerHTML=`<p style="text-align:center;color:var(--ink-faint);padding:60px 0">
+    No cards here. ${S.onlyUnknown?'Everything in scope is marked known — nice.':''}</p>`;return;}
+  const c=d[S.idx];const isKnown=known.has(c.key);const rev=S.revealed;
+  const front = S.dir==="zh2en"
+    ? `<div class="face-cn">${c.t}</div>`
+    : `<div class="face-en">${c.g}</div>`;
+  const back = S.dir==="zh2en"
+    ? `<div class="reveal">
+         <div class="pinyin">${c.p}</div>
+         ${c.pos?`<div class="pos">${c.pos}</div>`:""}
+         <div class="divider"></div>
+         <div class="gloss">${c.g}</div></div>`
+    : `<div class="reveal">
+         <div class="face-back-cn">${c.t}</div>
+         <div class="pinyin">${c.p}</div>
+         ${c.pos?`<div class="pos">${c.pos}</div>`:""}</div>`;
+  v.innerHTML=`
+    <div class="deckhead">
+      <div class="who"><span class="id">${S.lesson==="all"?"ALL":c.lid}</span>
+        <span class="cn">${S.lesson==="all"?"全部":c.ltitle}</span></div>
+      <span class="counter"><b>${S.idx+1}</b> / ${d.length}</span>
+      <span class="knownpill">★ ${countKnownInScope()} known</span>
+    </div>
+    <div class="progress"><i style="width:${(S.idx+1)/d.length*100}%"></i></div>
+    <div class="cardstage"><div class="card ${rev?"revealed":""}" id="card" tabindex="0" role="button"
+       aria-label="Flashcard, click to ${rev?'hide':'reveal'} answer">
+       <span class="ltag">${c.lid} ${c.ltitle}</span>
+       <span class="kbd">space to flip</span>
+       ${front}${back}
+       ${!rev?'<div class="hint">tap to reveal</div>':''}
+    </div></div>
+    <div class="controls">
+      <div class="nav">
+        <button class="btn" id="prev" aria-label="Previous">◀</button>
+        <button class="btn" id="next" aria-label="Next">▶</button>
+      </div>
+      <button class="btn primary" id="flip">${rev?"Hide":"Reveal"}</button>
+      <button class="btn star" id="star" aria-pressed="${isKnown}">${isKnown?"★ Known":"☆ Mark known"}</button>
+    </div>
+    <div class="optbar">
+      <span>Direction</span>
+      <span class="seg">
+        <button id="d1" aria-pressed="${S.dir==='zh2en'}">中 → En</button>
+        <button id="d2" aria-pressed="${S.dir==='en2zh'}">En → 中</button>
+      </span>
+      <label class="toggle"><input type="checkbox" id="onlyUnknown" ${S.onlyUnknown?"checked":""}> only unstudied</label>
+      <button class="link" id="shuffle">${S.shuffled?"↺ shuffled — reset order":"⇄ shuffle"}</button>
+    </div>`;
+  const card=$("#card");
+  const flip=()=>{S.revealed=!S.revealed;renderCards();};
+  card.onclick=flip; $("#flip").onclick=flip;
+  $("#prev").onclick=()=>{S.idx=(S.idx-1+d.length)%d.length;S.revealed=false;renderCards();};
+  $("#next").onclick=()=>{S.idx=(S.idx+1)%d.length;S.revealed=false;renderCards();};
+  $("#star").onclick=()=>{isKnown?known.delete(c.key):known.add(c.key);saveKnown();renderCards();};
+  $("#d1").onclick=()=>{S.dir="zh2en";renderCards();};
+  $("#d2").onclick=()=>{S.dir="en2zh";renderCards();};
+  $("#onlyUnknown").onchange=e=>{S.onlyUnknown=e.target.checked;S.idx=0;rebuild();renderCards();};
+  $("#shuffle").onclick=()=>{S.shuffled=!S.shuffled;S.idx=0;rebuild();renderCards();};
+}
+function countKnownInScope(){return pool().filter(c=>known.has(c.key)).length;}
+
+/* keyboard for flashcards */
+addEventListener("keydown",e=>{if(S.mode!=="cards")return;
+  if(e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();S.revealed=!S.revealed;renderCards();}
+  else if(e.key==="ArrowRight"){$("#next")?.click();}
+  else if(e.key==="ArrowLeft"){$("#prev")?.click();}
+  else if(e.key==="k"||e.key==="K"){$("#star")?.click();}});
+
+/* ---------- WORD LIST ---------- */
+function renderList(){const v=$("#view-list");const q=S.query.trim().toLowerCase();
+  const match=c=>!q||c.t.includes(q)||c.p.toLowerCase().includes(q)||c.g.toLowerCase().includes(q)||c.lid.toLowerCase().includes(q);
+  const lessons=DATA.filter(L=>S.lesson==="all"||L.id===S.lesson);
+  let rows="";let total=0;
+  lessons.forEach(L=>{const cs=L.cards.filter(match);if(!cs.length)return;total+=cs.length;
+    rows+=`<tr class="lgroup"><td colspan="5"><span class="id">${L.id}</span>${L.title}
+      <span class="n">${cs.length} 词</span></td></tr>`;
+    cs.forEach(c=>{const k=L.id+"::"+c.t;const kn=known.has(k);
+      rows+=`<tr class="row"><td class="st"><button class="starbtn" data-k="${k}" aria-pressed="${kn}"
+          aria-label="mark known">${kn?"★":"☆"}</button></td>
+        <td class="cn">${c.t}</td><td class="py">${c.p}</td>
+        <td class="po">${c.pos?`<span>${c.pos}</span>`:""}</td><td class="en">${c.g}</td></tr>`;});
+  });
+  if(!total)rows=`<tr class="emptyrow"><td colspan="5">No matches for “${S.query}”.</td></tr>`;
+  v.innerHTML=`<div class="tablewrap"><table>
+    <thead><tr><th></th><th>词</th><th>拼音</th><th>词性</th><th>English</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+  v.querySelectorAll(".starbtn").forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    known.has(k)?known.delete(k):known.add(k);saveKnown();
+    b.setAttribute("aria-pressed",known.has(k));b.textContent=known.has(k)?"★":"☆";});
+}
+
+/* ---------- QUIZ ---------- */
+let quiz=null;
+function newQuiz(){const p=pool().slice();if(p.length<4){quiz={error:true};renderQuiz();return;}
+  shuffle(p);const qs=p.slice(0,Math.min(10,p.length)).map(ans=>{
+    const distract=shuffle(pool().filter(c=>c.key!==ans.key&&c.g!==ans.g)).slice(0,3);
+    const opts=shuffle([ans,...distract]);
+    return {ans,opts};});
+  quiz={qs,i:0,score:0,picked:null};renderQuiz();}
+function renderQuiz(){const v=$("#view-quiz");
+  if(!quiz){v.innerHTML=`<div class="quizcard"><div class="result">
+      <div class="lbl">Multiple-choice self-test on <b>${S.lesson==="all"?"all lessons":S.lesson+" "+lessonTitle()}</b>.
+      Pick the English meaning. 10 questions per round.</div>
+      <button class="btn primary" style="max-width:220px;margin:0 auto" id="qstart">Start quiz →</button>
+    </div></div>`;$("#qstart").onclick=newQuiz;return;}
+  if(quiz.error){v.innerHTML=`<div class="quizcard"><div class="result">
+     <div class="lbl">Need at least 4 words to run a quiz — pick a different lesson.</div></div></div>`;return;}
+  if(quiz.i>=quiz.qs.length){const pct=Math.round(quiz.score/quiz.qs.length*100);
+    v.innerHTML=`<div class="quizcard"><div class="result">
+      <div class="big">${quiz.score}/${quiz.qs.length}</div>
+      <div class="lbl">${pct}% · ${pct>=90?"精彩！excellent":pct>=70?"不错 nicely done":pct>=50?"继续加油 keep going":"复习一下 review a bit more"}</div>
+      <button class="btn primary" style="max-width:220px;margin:0 auto" id="qagain">New round →</button>
+    </div></div>`;$("#qagain").onclick=newQuiz;return;}
+  const q=quiz.qs[quiz.i];const answered=quiz.picked!=null;
+  v.innerHTML=`<div class="quizcard">
+    <div class="quiztop"><span>Question ${quiz.i+1} / ${quiz.qs.length}</span>
+      <span class="score">Score ${quiz.score}</span></div>
+    <div class="qprompt"><div class="ask">What does this mean?</div>
+      <div class="cn">${q.ans.t}</div>${answered?`<div class="py">${q.ans.p}</div>`:""}</div>
+    <div class="options">${q.opts.map((o,i)=>{
+      let cls="opt";if(answered){if(o.key===q.ans.key)cls+=" correct";
+        else if(o.key===quiz.picked)cls+=" wrong";}
+      return `<button class="${cls}" data-key="${o.key}" ${answered?"disabled":""}>
+        <span class="k">${"ABCD"[i]}</span>${o.g}</button>`;}).join("")}</div>
+    <div class="quizfoot"><span style="color:var(--ink-faint);font-size:13px">${answered?
+        (quiz.picked===q.ans.key?"✓ correct":"✕ answer shown in green"):"&nbsp;"}</span>
+      ${answered?`<button class="btn primary" style="max-width:180px" id="qnext">${quiz.i+1>=quiz.qs.length?"See results":"Next →"}</button>`:""}</div>
+  </div>`;
+  if(!answered){v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    quiz.picked=b.dataset.key;if(quiz.picked===q.ans.key)quiz.score++;renderQuiz();});}
+  else $("#qnext").onclick=()=>{quiz.i++;quiz.picked=null;renderQuiz();};
+}
+function lessonTitle(){const m=LMETA.find(l=>l.id===S.lesson);return m?m.title:"";}
+
+/* ---------- DICTATION 聽打 ---------- */
+let dict=null;
+const _tone={"ā":"a","á":"a","ǎ":"a","à":"a","ē":"e","é":"e","ě":"e","è":"e","ī":"i","í":"i","ǐ":"i","ì":"i","ō":"o","ó":"o","ǒ":"o","ò":"o","ū":"u","ú":"u","ǔ":"u","ù":"u","ǖ":"u","ǘ":"u","ǚ":"u","ǜ":"u","ü":"u"};
+function normPinyin(s){return s.toLowerCase().replace(/v/g,"u").split("").map(c=>_tone[c]||c).join("").replace(/[^a-z]/g,"");}
+function normChar(s){return (s.match(/[一-鿿]/g)||[]).join("");}
+function charForms(t){const bare=t.replace(/（[^）]*）/g,"").replace(/\([^)]*\)/g,"").replace(/\.\.\./g,"");
+  return [normChar(t),normChar(bare)].filter(Boolean);}
+function checkDict(card,input){input=(input||"").trim();if(!input)return false;
+  if(/[一-鿿]/.test(input)){const u=normChar(input);return !!u&&charForms(card.t).includes(u);}
+  const u=normPinyin(input);return !!u&&u===normPinyin(card.p);}
+function escapeHtml(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+let _voices=[];
+function loadVoices(){_voices=(window.speechSynthesis?speechSynthesis.getVoices():[])||[];}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function zhVoice(){return _voices.find(v=>/^zh/i.test(v.lang))||null;}
+function speak(text,rate){if(!window.speechSynthesis)return false;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+  u.lang="zh-CN";u.rate=rate||0.9;const v=zhVoice();if(v)u.voice=v;
+  speechSynthesis.speak(u);return true;}
+
+function startDict(){const p=pool();if(!p.length){dict={empty:true};return renderDict();}
+  dict={queue:shuffle(p.slice()),i:0,score:0,revealed:false,correct:null};
+  renderDict();speak(dict.queue[0].t);}
+function dictSubmit(){const inp=$("#dInput");if(!inp||dict.revealed)return;const card=dict.queue[dict.i];
+  dict.typed=inp.value;dict.correct=checkDict(card,inp.value);if(dict.correct)dict.score++;dict.revealed=true;renderDict();}
+function dictReveal(){const inp=$("#dInput");dict.typed=inp?inp.value:"";dict.correct=false;dict.revealed=true;renderDict();}
+function dictNext(){dict.i++;dict.revealed=false;dict.correct=null;dict.typed="";renderDict();
+  if(dict.i<dict.queue.length)speak(dict.queue[dict.i].t);}
+function renderDict(){const v=$("#view-dict");
+  if(!dict){v.innerHTML=`<div class="quizcard"><div class="result">
+    <div class="lbl">聽打練習 · listen &amp; type. Press play, then type the word you hear —
+      <b>汉字 or pīnyīn both count</b>. Scope: <b>${S.lesson==="all"?"all lessons":S.lesson+" "+lessonTitle()}</b>.</div>
+    ${window.speechSynthesis?"":'<div class="lbl" style="color:var(--accent)">This browser has no speech support, so audio won’t play.</div>'}
+    <button class="btn primary" style="max-width:240px;margin:0 auto" id="dStart">Start dictation →</button>
+    </div></div>`;$("#dStart").onclick=startDict;return;}
+  if(dict.empty){v.innerHTML=`<div class="quizcard"><div class="result"><div class="lbl">No words in scope.</div></div></div>`;return;}
+  if(dict.i>=dict.queue.length){const pct=Math.round(dict.score/dict.queue.length*100);
+    v.innerHTML=`<div class="quizcard"><div class="result">
+      <div class="big">${dict.score}/${dict.queue.length}</div>
+      <div class="lbl">${pct}% · ${pct>=90?"精彩！":pct>=70?"不错！":pct>=50?"继续加油":"多听几遍"}</div>
+      <button class="btn primary" style="max-width:220px;margin:0 auto" id="dAgain">New round →</button>
+    </div></div>`;$("#dAgain").onclick=startDict;return;}
+  const card=dict.queue[dict.i];const done=dict.revealed;
+  v.innerHTML=`<div class="quizcard">
+    <div class="quiztop"><span>聽打 ${dict.i+1} / ${dict.queue.length}</span><span class="score">Score ${dict.score}</span></div>
+    <div style="text-align:center;padding:18px 0 6px">
+      <button class="playbtn" id="dPlay" aria-label="Play audio">▶</button>
+      <div style="margin-top:14px;display:flex;gap:10px;justify-content:center">
+        <button class="btn" id="dReplay">🔊 Replay</button>
+        <button class="btn" id="dSlow">🐢 Slow</button>
+      </div>
+    </div>
+    <input id="dInput" class="dinput" ${done?"disabled":""} placeholder="type what you hear — 汉字 or pīnyīn"
+       autocomplete="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(done?dict.typed:"")}">
+    ${done?`<div class="dfeedback ${dict.correct?"ok":"no"}">${dict.correct?"✓ correct":(dict.typed?"✗ not quite":"— revealed")}</div>
+      <div class="danswer"><span class="cn">${card.t}</span><span class="py">${card.p}</span>
+        ${card.pos?`<span class="pos">${card.pos}</span>`:""}<span class="gl">${card.g}</span>
+        <span class="lt">${card.lid} ${card.ltitle}</span></div>`:""}
+    <div class="quizfoot"><span style="font-size:13px;color:var(--ink-faint)">${done?"":"press Enter to check"}</span>
+      ${done?`<button class="btn primary" style="max-width:180px" id="dNext">${dict.i+1>=dict.queue.length?"See results":"Next →"}</button>`
+        :`<div style="display:flex;gap:10px"><button class="btn" id="dGiveup">Reveal</button>
+          <button class="btn primary" id="dCheck" style="max-width:150px">Check</button></div>`}</div>
+  </div>`;
+  $("#dPlay").onclick=()=>speak(card.t);
+  $("#dReplay").onclick=()=>speak(card.t);
+  $("#dSlow").onclick=()=>speak(card.t,0.55);
+  if(!done){const inp=$("#dInput");inp.focus();
+    $("#dCheck").onclick=dictSubmit;$("#dGiveup").onclick=dictReveal;
+    inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();dictSubmit();}};}
+  else{const nb=$("#dNext");nb.onclick=dictNext;nb.focus();}
+}
+
+/* ---------- tabs & search ---------- */
+document.querySelectorAll('.tabs [role=tab]').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute("aria-selected",x===t));
+  S.mode=t.dataset.mode; if(S.mode==="quiz")quiz=null; if(S.mode==="dict")dict=null;
+  if(window.speechSynthesis)speechSynthesis.cancel(); render();});
+$("#search").oninput=e=>{S.query=e.target.value;renderList();};
+
+/* ---------- go ---------- */
+buildChips();rebuild();render();
+matchMedia("(prefers-color-scheme:dark)").addEventListener?.("change",paintTheme);
+</script>
